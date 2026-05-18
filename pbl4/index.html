@@ -1,0 +1,191 @@
+            <div><strong>P(X=k)</strong><span>probabilidade do evento ocorrer</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide tone-a" id="slide-3" data-slide="3">
+      <div class="slide-inner reveal">
+        <div class="slide-heading">
+          <span>Slide 3</span>
+          <h2>Demanda de Chamadas por Horário</h2>
+          <p>A curva diária evidencia crescimento gradual durante a tarde e concentração de risco no início da noite.</p>
+        </div>
+
+        <div class="panel">
+          <div class="chart-wrap chart-large">
+            <canvas id="demandChart"></canvas>
+          </div>
+          <div class="insight-row">
+            <p>Horário crítico identificado entre 18h e 20h</p>
+            <p>A demanda aumenta progressivamente durante a tarde</p>
+            <p>O pico operacional coincide com o limite máximo da equipe</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide tone-c" id="slide-4" data-slide="4">
+      <div class="slide-inner reveal">
+        <div class="slide-heading">
+          <span>Slide 4</span>
+          <h2>Probabilidade de Quantidade de Chamadas</h2>
+          <p>A leitura probabilística ajuda a dimensionar riscos de volume, calcular cenários acima da capacidade e apoiar decisões de escala.</p>
+        </div>
+
+        <div class="panel two-part">
+          <div class="chart-wrap">
+            <canvas id="probabilityChart"></canvas>
+          </div>
+          <div class="analysis-card">
+            <strong>7,98%</strong>
+            <p>A probabilidade de exatamente 20 chamadas em uma hora, considerando λ = 18, é de aproximadamente 7,98%.</p>
+            <p><b>P(X &gt; 25) = 1 − P(X ≤ 25) ≈ 4,46%</b>. Esse é o risco de a demanda ultrapassar 25 chamadas/hora.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide tone-b" id="slide-5" data-slide="5">
+      <div class="slide-inner reveal">
+        <div class="slide-heading">
+          <span>Slide 5</span>
+          <h2>Capacidade Operacional</h2>
+          <p>A equipe atual atinge a capacidade máxima no pico. Para cumprir a meta de 90% de atendimento em até 15 minutos, é necessário reforçar a equipe no horário crítico.</p>
+        </div>
+
+        <div class="panel capacity-layout">
+          <div class="donut-wrap">
+            <canvas id="capacityChart"></canvas>
+          </div>
+          <div class="capacity-stats">
+            <div><span>Capacidade atual</span><strong>30 chamadas/hora</strong></div>
+            <div><span>Uso médio</span><strong>18 chamadas/hora</strong></div>
+            <div><span>Uso em pico</span><strong>30 chamadas/hora</strong></div>
+            <div><span>Meta de serviço</span><strong>90% em até 15 minutos</strong></div>
+            <div class="mini-formula">5 atendentes × 6 chamadas = 30 chamadas/hora</div>
+            <div class="mini-formula">Pico λ = 30: 6 atendentes ≈ 88% | 7 atendentes ≈ 98,5%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide solution-slide" id="slide-6" data-slide="6">
+      <div class="slide-inner reveal">
+        <div class="slide-heading solution-heading">
+          <span>Slide 6 • Solução principal</span>
+          <h2>Implementação de chatbot para reduzir 30% das chamadas simples.</h2>
+          <p>A automação atua como filtro inicial, absorvendo demandas repetitivas e preservando os atendentes para casos de maior complexidade.</p>
+        </div>
+
+        <div class="solution-grid">
+          <div class="panel solution-chart-card">
+            <div class="chart-wrap compact-chart">
+              <canvas id="automationChart"></canvas>
+            </div>
+            <div class="reduction-meter" aria-label="Redução de 30 por cento">
+              <div></div>
+              <span>redução de 30%</span>
+            </div>
+          </div>
+
+          <div class="panel solution-impact">
+            <div class="formula-block solution-formula">
+              Novo λ = λ × (1 − 0,30)
+              <small>18 × 0,7 = 12,6</small>
+            </div>
+            <div class="benefit-grid">
+              <div><strong>Redução de filas</strong><span>menos chamadas simples chegam à equipe humana</span></div>
+              <div><strong>Aumento da eficiência</strong><span>melhor uso dos atendentes no pico</span></div>
+              <div><strong>Menor contratação</strong><span>pressão operacional reduzida sem ampliar equipe fixa</span></div>
+              <div><strong>Priorização automática</strong><span>casos críticos passam na frente de solicitações rotineiras</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide tone-a" id="slide-7" data-slide="7">
+      <div class="slide-inner reveal">
+        <div class="slide-heading">
+          <span>Slide 7</span>
+          <h2>Proposta de Escala Inteligente</h2>
+          <p>A redistribuição da equipe reduz ociosidade nos períodos de menor fluxo, reforça a operação nos horários de risco e ajusta o λ conforme o comportamento histórico de cada turno.</p>
+        </div>
+
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Período</th>
+                <th>λ estimado</th>
+                <th>Demanda prevista</th>
+                <th>Equipe recomendada</th>
+                <th>Critério</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Manhã</td>
+                <td>λ ≈ 14</td>
+                <td>12-15 chamadas</td>
+                <td>3 atendentes</td>
+                <td>reduzir ociosidade</td>
+              </tr>
+              <tr>
+                <td>Tarde</td>
+                <td>λ ≈ 20</td>
+                <td>18-22 chamadas</td>
+                <td>5 atendentes</td>
+                <td>manter estabilidade</td>
+              </tr>
+              <tr>
+                <td>Noite</td>
+                <td>λ ≈ 30</td>
+                <td>25-30 chamadas</td>
+                <td>7 atendentes</td>
+                <td>atingir meta de 90%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide tone-c" id="slide-8" data-slide="8">
+      <div class="slide-inner reveal">
+        <div class="slide-heading">
+          <span>Slide 8</span>
+          <h2>Limitações do Modelo</h2>
+          <p>A Poisson oferece uma base analítica útil, mas deve ser interpretada junto ao contexto real da operação e complementada por dados históricos.</p>
+        </div>
+
+        <div class="panel limitations-grid">
+          <div>
+            <h3>Premissas da Poisson</h3>
+            <ul>
+              <li>eventos independentes</li>
+              <li>média constante</li>
+              <li>ocorrências aleatórias</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Limitações reais</h3>
+            <ul>
+              <li>falhas gerais geram muitas chamadas simultâneas</li>
+              <li>a demanda varia durante o dia</li>
+              <li>eventos podem ser dependentes</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="alternate-models">Outras distribuições possíveis: Binomial, Geométrica e Binomial Negativa.</p>
+        <footer>Dashboard acadêmico desenvolvido para análise estatística da TeleConnect.</footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
